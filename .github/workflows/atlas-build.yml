@@ -157,6 +157,6 @@ jobs:
             publish/bundle.json
           body: >-
             Atlas fork build: upstream WSGM 3.2.1, plus KillerPixelCrew/WSGM#277 (start a wake's
-            refused device cycle once the old runtime retires) and LibHandheld from lingz/LibHandheld
-            atlas (send the IPF power limits again after IPF rebuilds its CPU domain). Not an
-            upstream release.
+            refused device cycle once the old runtime retires) and LibHandheld from
+            lingz/LibHandheld atlas (send the IPF power limits again after IPF rebuilds its CPU
+            domain). Not an upstream release.
