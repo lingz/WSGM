@@ -99,9 +99,28 @@ jobs:
           key: ${{ runner.os }}-cargo-${{ hashFiles('external/steam-input-lease/Cargo.lock') }}
           restore-keys: ${{ runner.os }}-cargo-
 
+      # Diagnostic branch only: -Fix applies the cleanup and formatters instead of failing on them,
+      # so the build and every test still run, and the next step records what the fixers changed.
       - name: Lint, format, build, test, and collect coverage
         shell: pwsh
-        run: ./eng/verify.ps1
+        run: ./eng/verify.ps1 -Fix
+
+      - name: Record what the gate's fixers changed
+        if: always()
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path fixers | Out-Null
+          git diff --name-only > fixers/files.txt
+          git diff > fixers/changes.diff
+          Write-Host "Files the fixers changed: $((Get-Content fixers/files.txt).Count)"
+
+      - name: Upload what the gate's fixers changed
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: fixers
+          path: fixers
+          if-no-files-found: warn
 
       - name: Upload test results and coverage
         if: always()
