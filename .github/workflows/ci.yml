@@ -35,6 +35,23 @@ jobs:
           external/steam-ui-toolkit external/viiper external/windows-device-control
           external/libgpu-driver-interact external/libhandheld
 
+      # Git for Windows writes a link whose target is missing as a file link. The submodule skill
+      # links under .agents/skills were checked out before their submodules existed, so the
+      # agent-guidance check could not read them as directories. Write them again now.
+      - name: Recreate the submodule skill links
+        shell: pwsh
+        run: |
+          $links = @(git ls-files -s -- .agents/skills |
+              Where-Object { $_.StartsWith("120000 ") } |
+              ForEach-Object { ($_ -split "`t", 2)[1] })
+          if ($LASTEXITCODE -ne 0) { throw "Listing the skill links failed" }
+          foreach ($link in $links) { Remove-Item -LiteralPath $link -Force }
+          git checkout -- @links
+          if ($LASTEXITCODE -ne 0) { throw "Checking the skill links out again failed" }
+          foreach ($link in $links) {
+              if (-not (Test-Path -LiteralPath $link -PathType Container)) { throw "$link is not a directory link" }
+          }
+
       - name: Set up .NET SDK
         uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
