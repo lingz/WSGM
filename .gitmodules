@@ -13,7 +13,7 @@
 	branch = wsgm
 [submodule "external/libhandheld"]
 	path = external/libhandheld
-	url = https://github.com/KillerPixelCrew/LibHandheld.git
+	url = https://github.com/lingz/LibHandheld.git
 [submodule "external/libgpu-driver-interact"]
 	path = external/libgpu-driver-interact
 	url = https://github.com/KillerPixelCrew/LibGPUDriverInteract.git
